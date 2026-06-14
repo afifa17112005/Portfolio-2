@@ -37,21 +37,7 @@ const Journey = () => {
     ];
 
     const experiences = [
-        {
-            id: 'pragati',
-            role: 'Pragati - Path to Future',
-            company: 'Infosys Springboard',
-            date: 'Apr 2026 - Present',
-            domain: 'fullstack',
-            highlights: [
-                'Selected for a highly competitive professional certification pathway for top-performing engineers.',
-                'Undergoing enterprise-aligned training focusing on advanced cloud technologies and systems engineering.',
-                'Juggling academic modules while achieving top scores in strategic industry placement preparation.'
-            ],
-            skills: ['Enterprise Systems', 'Cloud Architecture', 'Placement Strategy', 'Professional Development'],
-            location: 'Virtual',
-            impact: 'Top Tier Selection'
-        },
+        
         {
             id: 'ai-intern',
             role: 'AI Intern',

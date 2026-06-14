@@ -60,3 +60,73 @@
         text-shadow: 0 0 15px var(--blue);
     }
 }
+
+/* Scroll-snap slides + connector line */
+main {
+    height: calc(100vh - 4rem);
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+}
+
+main > section {
+    scroll-snap-align: start;
+    min-height: calc(100vh - 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 2rem;
+    position: relative;
+}
+
+/* Vertical connector line that visually links slides */
+.connector-line {
+    position: fixed;
+    left: 6.5rem;
+    top: 2rem;
+    bottom: 2rem;
+    width: 4px;
+    background: linear-gradient(var(--black), #444);
+    z-index: 2;
+    border-radius: 2px;
+}
+
+/* Per-section node shown on the connector line */
+main > section::before {
+    content: '';
+    position: absolute;
+    left: calc(6.5rem - 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0px var(--black);
+    z-index: 3;
+}
+
+/* Highlight the node for the section currently near center of viewport */
+.active-node::before {
+    background: var(--blue);
+    border-color: var(--black);
+}
+
+/* Contact button sizing */
+.contact-btn {
+    width: 100%;
+    max-width: none;
+    display: block;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .contact-btn {
+        width: 100%;
+    }
+}
+ 

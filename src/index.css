@@ -31,6 +31,10 @@
   padding: 0;
 }
 
+html, body {
+  overflow-x: hidden;
+}
+
 body {
   font-family: 'Space Grotesk', sans-serif;
   background-color: var(--bg-color);

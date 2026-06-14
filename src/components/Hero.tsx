@@ -145,15 +145,15 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.3 }}
-                    style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', alignItems: 'flex-start' }}
+                    style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', alignItems: 'center' }}
                 >
                     <motion.a
                         href="#contact"
                         onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#contact' })); }}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="neo-btn bg-blue"
-                        style={{ fontSize: '1.1rem', padding: '1rem 2rem', textDecoration: 'none', display: 'inline-block' }}
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="neo-btn bg-blue contact-btn"
+                        style={{ fontSize: '1.15rem', padding: '1rem 2.5rem', textDecoration: 'none', display: 'inline-block' }}
                     >
                         Get in Touch
                     </motion.a>
@@ -491,7 +491,6 @@ const Hero = () => {
                                 transition: 'all 0.2s ease',
                                 letterSpacing: '0.05em'
                             }}
-                            autoFocus
                         />
                         <motion.span 
                             style={{

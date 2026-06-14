@@ -15,8 +15,22 @@ export default function PageTransition() {
     const onNavigate = (e: Event) => {
       // CustomEvent with detail = '#about' etc.
       // @ts-ignore
-      const detail = e?.detail as string | undefined;
-      setTargetHash(detail ?? null);
+      let detail = e?.detail as string | undefined;
+      if (!detail) detail = null as any;
+
+      // Map old anchor ids to our new section wrapper ids
+      const map: Record<string, string> = {
+        '#home': '#home-section',
+        '#about': '#about-section',
+        '#journey': '#journey-section',
+        '#projects': '#projects-section',
+        '#skills': '#skills-section',
+        '#certifications': '#certifications-section',
+        '#contact': '#contact-section'
+      };
+
+      const mapped = detail && map[detail] ? map[detail] : detail;
+      setTargetHash(mapped ?? null);
       setStage('enter');
     };
 
@@ -53,7 +67,7 @@ export default function PageTransition() {
               if (targetHash) {
                 try {
                   const el = document.querySelector(targetHash);
-                  if (el) (el as HTMLElement).scrollIntoView({ behavior: 'auto' });
+                  if (el) (el as HTMLElement).scrollIntoView({ behavior: 'smooth' });
                 } catch (err) {
                   // ignore
                 }
