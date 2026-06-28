@@ -94,74 +94,96 @@ const Projects = () => {
                     gap: '2rem'
                 }}
             >
-                {projects.map((project, index) => (
-                    <motion.div
-                        key={index}
-                        variants={itemVariants}
-                        whileHover={{ y: -5, boxShadow: '6px 6px 0px 0px var(--black)' }}
-                        className="neo-box bg-white"
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            padding: '1.5rem',
-                            transition: 'all 0.2s ease',
-                            height: '100%'
-                        }}
-                    >
-                        <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', borderBottom: '2px solid var(--black)', paddingBottom: '0.5rem' }}>
-                            {project.title}
-                        </h3>
-                        <p style={{ flex: 1, marginBottom: '1.5rem', lineHeight: '1.6' }}>
-                            {project.description}
-                        </p>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
-                            {project.tags.map((tag, i) => (
-                                <span key={i} className="neo-box" style={{ padding: '0.2rem 0.6rem', fontSize: '0.8rem', backgroundColor: 'var(--yellow)', fontWeight: 'bold' }}>
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
-                        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                            {(project as any).comingSoon ? (
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                    <span className="neo-box" style={{ padding: '0.5rem 1.2rem', backgroundColor: 'var(--pink)', fontWeight: 'bold', fontSize: '0.95rem', letterSpacing: '0.5px' }}>🚧 Coming Soon</span>
+                {projects.map((project, index) => {
+                    const projectHeaderColors = ['bg-blue', 'bg-yellow', 'bg-green', 'bg-pink', 'bg-purple'];
+                    return (
+                        <motion.div
+                            key={index}
+                            variants={itemVariants}
+                            whileHover={{ y: -5, boxShadow: '6px 6px 0px 0px var(--black)' }}
+                            className="neo-box bg-white"
+                            style={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                transition: 'all 0.2s ease',
+                                height: '100%',
+                                overflow: 'hidden',
+                                padding: 0
+                            }}
+                        >
+                            {/* Project Header Bar */}
+                            <div className={projectHeaderColors[index % projectHeaderColors.length]} style={{ padding: '1.25rem 1.5rem', borderBottom: 'var(--border-width) solid var(--black)' }}>
+                                <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', margin: 0, color: 'var(--black)' }}>
+                                    {project.title}
+                                </h3>
+                            </div>
+
+                            {/* Project Body */}
+                            <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                                <p style={{ flex: 1, marginBottom: '1.5rem', lineHeight: '1.6', fontSize: '0.98rem', color: '#334155' }}>
+                                    {project.description}
+                                </p>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
+                                    {project.tags.map((tag, i) => (
+                                        <span 
+                                            key={i} 
+                                            className="neo-box bg-white" 
+                                            style={{ 
+                                                padding: '0.25rem 0.65rem', 
+                                                fontSize: '0.78rem', 
+                                                fontWeight: 'bold', 
+                                                border: '1.5px solid var(--black)', 
+                                                boxShadow: '2px 2px 0px var(--black)',
+                                                color: 'var(--black)'
+                                            }}
+                                        >
+                                            {tag}
+                                        </span>
+                                    ))}
                                 </div>
-                            ) : (
-                                <>
-                                    {project.demo ? (
-                                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className="neo-btn bg-blue" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', textDecoration: 'none' }}>
-                                            <ExternalLink size={16} /> Live Demo
-                                        </a>
+                                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: 'auto' }}>
+                                    {(project as any).comingSoon ? (
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%' }}>
+                                            <span className="neo-box bg-pink" style={{ padding: '0.5rem 1.2rem', backgroundColor: 'var(--pink)', fontWeight: 'bold', fontSize: '0.95rem', letterSpacing: '0.5px', width: '100%', textAlign: 'center' }}>🚧 Coming Soon</span>
+                                        </div>
                                     ) : (
-                                        <button className="neo-btn bg-blue" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', opacity: 0.5, cursor: 'not-allowed' }} disabled>
-                                            <ExternalLink size={16} /> Live Demo
-                                        </button>
+                                        <>
+                                            {project.demo ? (
+                                                <a href={project.demo} target="_blank" rel="noopener noreferrer" className="neo-btn bg-blue" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', textDecoration: 'none' }}>
+                                                    <ExternalLink size={16} /> Live Demo
+                                                </a>
+                                            ) : (
+                                                <button className="neo-btn bg-blue" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', opacity: 0.5, cursor: 'not-allowed' }} disabled>
+                                                    <ExternalLink size={16} /> Live Demo
+                                                </button>
+                                            )}
+                                            {(project as any).githubFrontend ? (
+                                                <a href={(project as any).githubFrontend} target="_blank" rel="noopener noreferrer" className="neo-box bg-white" style={{ padding: '0.4rem 0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem', border: 'var(--border-width) solid var(--black)', textDecoration: 'none', color: 'var(--black)', fontSize: '0.85rem', fontWeight: 'bold' }}>
+                                                    <Github size={14} /> Frontend
+                                                </a>
+                                            ) : null}
+                                            {(project as any).githubBackend ? (
+                                                <a href={(project as any).githubBackend} target="_blank" rel="noopener noreferrer" className="neo-box bg-white" style={{ padding: '0.4rem 0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem', border: 'var(--border-width) solid var(--black)', textDecoration: 'none', color: 'var(--black)', fontSize: '0.85rem', fontWeight: 'bold' }}>
+                                                    <Github size={14} /> Backend
+                                                </a>
+                                            ) : null}
+                                            {!((project as any).githubFrontend) && !((project as any).githubBackend) && project.github ? (
+                                                <a href={project.github} target="_blank" rel="noopener noreferrer" className="neo-box bg-white" style={{ padding: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'var(--border-width) solid var(--black)', textDecoration: 'none', color: 'var(--black)' }}>
+                                                    <Github size={16} />
+                                                </a>
+                                            ) : null}
+                                            {!((project as any).githubFrontend) && !((project as any).githubBackend) && !project.github ? (
+                                                <button className="neo-box bg-white" style={{ padding: '0.5rem', cursor: 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'var(--border-width) solid var(--black)', opacity: 0.5 }} disabled>
+                                                    <Github size={16} />
+                                                </button>
+                                            ) : null}
+                                        </>
                                     )}
-                                    {(project as any).githubFrontend ? (
-                                        <a href={(project as any).githubFrontend} target="_blank" rel="noopener noreferrer" className="neo-box bg-white" style={{ padding: '0.4rem 0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem', border: 'var(--border-width) solid var(--black)', textDecoration: 'none', color: 'var(--black)', fontSize: '0.85rem', fontWeight: 'bold' }}>
-                                            <Github size={14} /> Frontend
-                                        </a>
-                                    ) : null}
-                                    {(project as any).githubBackend ? (
-                                        <a href={(project as any).githubBackend} target="_blank" rel="noopener noreferrer" className="neo-box bg-white" style={{ padding: '0.4rem 0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem', border: 'var(--border-width) solid var(--black)', textDecoration: 'none', color: 'var(--black)', fontSize: '0.85rem', fontWeight: 'bold' }}>
-                                            <Github size={14} /> Backend
-                                        </a>
-                                    ) : null}
-                                    {!((project as any).githubFrontend) && !((project as any).githubBackend) && project.github ? (
-                                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="neo-box bg-white" style={{ padding: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'var(--border-width) solid var(--black)', textDecoration: 'none', color: 'var(--black)' }}>
-                                            <Github size={16} />
-                                        </a>
-                                    ) : null}
-                                    {!((project as any).githubFrontend) && !((project as any).githubBackend) && !project.github ? (
-                                        <button className="neo-box bg-white" style={{ padding: '0.5rem', cursor: 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'var(--border-width) solid var(--black)', opacity: 0.5 }} disabled>
-                                            <Github size={16} />
-                                        </button>
-                                    ) : null}
-                                </>
-                            )}
-                        </div>
-                    </motion.div>
-                ))}
+                                </div>
+                            </div>
+                        </motion.div>
+                    );
+                })}
             </motion.div>
         </section>
     );

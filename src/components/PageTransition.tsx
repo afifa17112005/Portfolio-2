@@ -21,7 +21,7 @@ export default function PageTransition() {
       // Map old anchor ids to our new section wrapper ids
       const map: Record<string, string> = {
         '#home': '#home-section',
-        '#about': '#about-section',
+        '#about': '#home-section',
         '#journey': '#journey-section',
         '#projects': '#projects-section',
         '#skills': '#skills-section',

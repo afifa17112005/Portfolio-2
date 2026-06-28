@@ -52,17 +52,34 @@ const Hero = () => {
                 'journey': { response: 'Navigating to Journey section...', link: '#journey' },
                 'skills': { response: 'Navigating to Skills section...', link: '#skills' },
                 'contact': { response: 'Navigating to Contact section...', link: '#contact' },
-                'help': { response: 'Available commands: projects | journey | skills | contact | clear | hi', link: null },
+                'help': { response: 'Available commands: projects | journey | skills | contact | resume | clear | hi | google | matrix | secret', link: null },
                 'clear': { response: 'CLEAR', link: null },
                 'hi': { response: 'Hi there! I am Afifa. Welcome to my digital space! Feel free to run commands like "projects" or "skills" to learn more about my work. 🚀', link: null },
                 'hello': { response: 'Hello! I am Afifa. Welcome to my digital space! Feel free to run commands like "projects" or "skills" to learn more about my work. 🚀', link: null },
+                'secret': { response: 'System: You found a hidden room! Here is a cookie: 🍪', link: null },
+                'matrix': { response: 'Wake up, Neo... The Matrix has you... Follow the white rabbit. 🐇', link: null },
+                'sudo': { response: 'sudo: Command not found. Did you mean "sudo google"?', link: null },
+                'sudo google': { response: '[sudo] password for recruiter: **********\nSystem: Recruiter is not in the sudoers file. This incident will be reported to Google Security.', link: null },
+                'google': { response: 'Google Recruiter detected. Launching priority pipeline...\nHire Afifa? (Type "yes" / "no")', link: null },
+                'yes': { response: 'Excellent choice! Opening contact channels...', link: '#contact' },
+                'y': { response: 'Excellent choice! Opening contact channels...', link: '#contact' },
+                'no': { response: 'Option "no" is deprecated. Try typing "yes" instead! 😉', link: null },
+                'n': { response: 'Option "no" is deprecated. Try typing "yes" instead! 😉', link: null },
+                'resume': { response: 'Opening Afifa\'s resume in a new tab...', link: null },
+                'cv': { response: 'Opening Afifa\'s resume in a new tab...', link: null },
             };
 
             if (command === 'clear') {
                 setHistory(['$ portfolio --help']);
+            } else if (command === 'resume' || command === 'cv') {
+                setTimeout(() => {
+                    setHistory(prev => [...prev, "Opening Afifa's resume in a new tab..."]);
+                    window.open('https://drive.google.com/file/d/1BbYzAys2MDaNGG0SstFTKqi3_k32giTW/view?usp=drive_link', '_blank');
+                }, 300);
             } else if (commands[command]) {
                 setTimeout(() => {
-                    setHistory(prev => [...prev, commands[command].response]);
+                    const lines = commands[command].response.split('\n');
+                    setHistory(prev => [...prev, ...lines]);
                     if (commands[command].link) {
                         setTimeout(() => {
                             window.dispatchEvent(new CustomEvent('custom:navigate', { detail: commands[command].link }));

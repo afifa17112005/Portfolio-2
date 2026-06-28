@@ -1,27 +1,58 @@
-import { motion } from 'framer-motion';
-import { Award, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Certifications = () => {
+    const [selectedImg, setSelectedImg] = useState<string | null>(null);
+
     const certs = [
         {
             title: 'Junior Cybersecurity Analyst Career Path',
             issuer: 'Cisco Networking Academy',
             date: 'May 2026',
-            link: 'https://www.credly.com/badges/d9afb54b-de34-463a-a6c4-39cddf3edf0a'
+            link: 'https://www.credly.com/badges/d9afb54b-de34-463a-a6c4-39cddf3edf0a',
+            image: '/cisco_cybersecurity.png'
+        },
+        {
+            title: 'Oracle Cloud Infrastructure AI Foundations Associate',
+            issuer: 'Oracle University',
+            date: 'June 2026',
+            image: '/oracle_ai.png'
+        },
+        {
+            title: 'Forward',
+            issuer: 'McKinsey.org',
+            date: 'June 2026',
+            image: '/mckinsey_forward.png'
+        },
+        {
+            title: 'Principles of Generative AI Certification',
+            issuer: 'Infosys Springboard',
+            date: 'September 2025',
+            image: '/infosys_genai.png'
+        },
+        {
+            title: 'Artificial Intelligence Primer Certification',
+            issuer: 'Infosys Springboard',
+            date: 'October 2025',
+            image: '/infosys_ai_primer.png'
         },
         {
             title: 'AWS Cloud Solutions Architect Specialization',
             issuer: 'Amazon Web Services (AWS)',
             date: 'May 2025',
-            link: 'https://www.coursera.org/account/accomplishments/specialization/29IGE4D4M30Z'
+            link: 'https://www.coursera.org/account/accomplishments/specialization/29IGE4D4M30Z',
+            image: '/aws_solutions_architect.png'
         },
         {
             title: 'Data Analytics Job Simulation',
             issuer: 'Deloitte (via Forage)',
             date: 'April 2026',
-            link: 'https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_FgyCX8JMDZSEznk7u_1776960912604_completion_certificate.pdf'
+            link: 'https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_FgyCX8JMDZSEznk7u_1776960912604_completion_certificate.pdf',
+            image: '/deloitte_data_analytics.png'
         }
     ];
+
+    const doubleCerts = [...certs, ...certs];
 
     return (
         <section id="certifications" className="container" style={{ padding: '4rem 0' }}>
@@ -41,46 +72,110 @@ const Certifications = () => {
                 Certifications
             </motion.h2>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                {certs.map((cert, idx) => (
-                    <motion.div
-                        key={idx}
-                        initial={{ opacity: 0, x: -40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: idx * 0.15 }}
-                        whileHover={{ y: -4, boxShadow: '6px 6px 0px 0px var(--black)' }}
-                        className="neo-box bg-white"
-                        style={{ padding: '1.5rem 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', transition: 'none' }}
-                    >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
-                            <div className="neo-box bg-yellow" style={{ width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                <Award size={22} />
-                            </div>
-                            <div>
-                                <h3 style={{ fontSize: '1.1rem', fontWeight: 'bold', marginBottom: '0.25rem' }}>{cert.title}</h3>
-                                <p style={{ fontSize: '0.95rem', color: 'var(--blue)', fontWeight: '600' }}>{cert.issuer}</p>
-                                <p style={{ fontSize: '0.85rem', color: '#666', marginTop: '0.2rem' }}>{cert.date}</p>
-                            </div>
-                        </div>
-                        {cert.link ? (
-                            <a
-                                href={cert.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="neo-box bg-blue"
-                                style={{ padding: '0.5rem 1rem', textDecoration: 'none', color: 'var(--black)', display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 'bold', fontSize: '0.85rem', flexShrink: 0 }}
+            <div className="certifications-container">
+                <div className="certifications-track">
+                    {doubleCerts.map((cert, idx) => {
+                        const certColors = ['bg-yellow', 'bg-blue', 'bg-green', 'bg-pink', 'bg-purple'];
+                        const colorClass = certColors[idx % certColors.length];
+                        return (
+                            <motion.div
+                                key={`${cert.title}-${idx}`}
+                                initial={{ opacity: 0, rotateY: -90 }}
+                                whileInView={{ opacity: 1, rotateY: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.6, delay: (idx % certs.length) * 0.08, ease: 'easeOut' }}
+                                whileHover={{ y: -8, scale: 1.03 }}
+                                onClick={() => setSelectedImg(cert.image)}
+                                className={`neo-box certification-card square-card ${colorClass}`}
+                                style={{ zIndex: doubleCerts.length - idx, cursor: 'pointer' }}
                             >
-                                <ExternalLink size={14} /> View
-                            </a>
-                        ) : (
-                            <span className="neo-box" style={{ padding: '0.4rem 1rem', fontSize: '0.8rem', fontWeight: 'bold', backgroundColor: 'var(--green)', flexShrink: 0 }}>
-                                ✓ Verified
-                            </span>
-                        )}
-                    </motion.div>
-                ))}
+                                {/* Top 75% - Certificate Image */}
+                                <div style={{ height: '75%', width: '100%', overflow: 'hidden', backgroundColor: '#fff', borderBottom: 'var(--border-width) solid var(--black)', position: 'relative' }}>
+                                    <img src={cert.image} alt={cert.title} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                                </div>
+                                {/* Bottom 25% - Certificate Details (Centered, no buttons) */}
+                                <div style={{ height: '25%', width: '100%', padding: '0.4rem 1rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', boxSizing: 'border-box' }}>
+                                    <h3 style={{ fontSize: '0.82rem', fontWeight: 'bold', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', width: '100%', textAlign: 'center', color: 'var(--black)' }} title={cert.title}>
+                                        {cert.title}
+                                    </h3>
+                                    <p style={{ fontSize: '0.72rem', color: '#334155', fontWeight: '800', margin: '0.15rem 0 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', width: '100%', textAlign: 'center' }}>
+                                        {cert.issuer}
+                                    </p>
+                                </div>
+                            </motion.div>
+                        );
+                    })}
+                </div>
             </div>
+
+            {/* Lightbox Modal */}
+            <AnimatePresence>
+                {selectedImg && (
+                    <div 
+                        onClick={() => setSelectedImg(null)}
+                        style={{
+                            position: 'fixed',
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            backgroundColor: 'rgba(0, 0, 0, 0.85)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            zIndex: 9999,
+                            cursor: 'zoom-out',
+                            padding: '2rem'
+                        }}
+                    >
+                        <motion.div
+                            initial={{ scale: 0.8, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.8, opacity: 0 }}
+                            style={{
+                                position: 'relative',
+                                maxWidth: '90%',
+                                maxHeight: '90%',
+                                backgroundColor: 'var(--white)',
+                                border: 'var(--border-width) solid var(--black)',
+                                borderRadius: 'var(--border-radius)',
+                                boxShadow: '8px 8px 0px var(--black)',
+                                overflow: 'hidden',
+                                padding: '0.5rem',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                            }}
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <img 
+                                src={selectedImg} 
+                                alt="Certificate" 
+                                style={{ 
+                                    maxWidth: '100%', 
+                                    maxHeight: '80vh', 
+                                    display: 'block', 
+                                    objectFit: 'contain' 
+                                }} 
+                            />
+                            <button 
+                                onClick={() => setSelectedImg(null)}
+                                className="neo-btn bg-pink"
+                                style={{
+                                    position: 'absolute',
+                                    top: '10px',
+                                    right: '10px',
+                                    padding: '0.3rem 0.6rem',
+                                    fontSize: '0.8rem',
+                                    cursor: 'pointer'
+                                }}
+                            >
+                                ✕ Close
+                            </button>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
         </section>
     );
 };

@@ -30,12 +30,11 @@ const Header = ({ isDark, toggleDark }: HeaderProps) => {
 
       <nav style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontWeight: 'bold' }}>
         {/** Intercept clicks to run page transition before scrolling */}
-        <a href="#home" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#home' })); }} style={{ color: 'var(--black)', textDecoration: 'none' }}>Home</a>
-        <a href="#about" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#about' })); }} style={{ color: 'var(--black)', textDecoration: 'none' }}>About</a>
-        <a href="#journey" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#journey' })); }} style={{ color: 'var(--black)', textDecoration: 'none' }}>Journey</a>
-        <a href="#projects" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#projects' })); }} style={{ color: 'var(--black)', textDecoration: 'none' }}>Projects</a>
-        <a href="#skills" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#skills' })); }} style={{ color: 'var(--black)', textDecoration: 'none' }}>Skills</a>
-        <a href="#certifications" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#certifications' })); }} style={{ color: 'var(--black)', textDecoration: 'none' }}>Certifications</a>
+        <a href="#home" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#home' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Home</a>
+        <a href="#journey" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#journey' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Journey</a>
+        <a href="#projects" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#projects' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Projects</a>
+        <a href="#skills" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#skills' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Skills</a>
+        <a href="#certifications" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#certifications' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Certifications</a>
 
         <div className="neo-box" style={{
           display: 'flex',

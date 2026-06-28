@@ -18,11 +18,18 @@
 }
 
 :root.dark {
-  --bg-color: #121212;
-  --bg-dots: #333333;
-  --white: #1e1e1e;
-  --black: #f0f0f0;
-  --shadow-color: #f0f0f0;
+  --bg-color: #050508;
+  --bg-dots: #1e1e2d;
+  --white: #0a0a0f;
+  --black: #ffffff;
+  --shadow-color: #00ffcc;
+
+  /* Blazing Neon Accent Colors */
+  --yellow: #ff007f; /* Neon Hot Pink */
+  --blue: #00f0ff;   /* Neon Electric Cyan */
+  --pink: #9e00ff;   /* Neon Intense Violet */
+  --green: #39ff14;  /* Neon Lime Green */
+  --purple: #ffea00; /* Neon Electric Yellow */
 }
 
 * {
@@ -152,4 +159,39 @@ p {
   border-radius: 4px;
 }
 
+/* Force readable black text on bright neon colored cards, buttons and lists */
+.bg-yellow, .bg-blue, .bg-green, .bg-pink, .bg-purple,
+.bg-yellow a, .bg-blue a, .bg-green a, .bg-pink a, .bg-purple a,
+.bg-yellow h1, .bg-yellow h2, .bg-yellow h3, .bg-yellow h4,
+.bg-blue h1, .bg-blue h2, .bg-blue h3, .bg-blue h4,
+.bg-green h1, .bg-green h2, .bg-green h3, .bg-green h4,
+.bg-pink h1, .bg-pink h2, .bg-pink h3, .bg-pink h4,
+.bg-purple h1, .bg-purple h2, .bg-purple h3, .bg-purple h4 {
+  color: #000000 !important;
+}
+
 /* (No scroll-snap styles) */
+
+@keyframes flash-neon {
+  0% {
+    transform: scale(1);
+    border-color: var(--black);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--shadow-color);
+  }
+  50% {
+    transform: scale(1.03);
+    border-color: var(--blue);
+    box-shadow: 8px 8px 0px var(--yellow);
+  }
+  100% {
+    transform: scale(1);
+    border-color: var(--black);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--shadow-color);
+  }
+}
+
+.highlight-flash {
+  animation: flash-neon 1.5s ease-in-out 2;
+  z-index: 10;
+}
+
