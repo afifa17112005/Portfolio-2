@@ -28,15 +28,15 @@ const Header = ({ isDark, toggleDark }: HeaderProps) => {
         AA
       </div>
 
-      <nav style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontWeight: 'bold' }}>
+      <nav className="header-nav" style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontWeight: 'bold' }}>
         {/** Intercept clicks to run page transition before scrolling */}
         <a href="#home" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#home' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Home</a>
         <a href="#journey" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#journey' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Journey</a>
         <a href="#projects" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#projects' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Projects</a>
         <a href="#skills" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#skills' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Skills</a>
         <a href="#certifications" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#certifications' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Certifications</a>
-
-        <div className="neo-box" style={{
+ 
+        <div className="header-pill neo-box" style={{
           display: 'flex',
           alignItems: 'center',
           gap: '0.5rem',
@@ -46,8 +46,8 @@ const Header = ({ isDark, toggleDark }: HeaderProps) => {
         }}>
           <span role="img" aria-label="sparkles">✨</span> Data Analytics • Applied AI • SQL Learner
         </div>
-
-        <a href="#contact" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#contact' })); }} className="neo-btn bg-blue" style={{ textDecoration: 'none' }}>
+ 
+        <a href="#contact" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#contact' })); }} className="neo-btn bg-blue header-contact-btn" style={{ textDecoration: 'none' }}>
           Get in Touch!
         </a>
 

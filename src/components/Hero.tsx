@@ -102,7 +102,7 @@ const Hero = () => {
     // Cleaned up unused helper functions to ensure successful bundle compilation
 
     return (
-        <section id="home" style={{
+        <section id="home" className="hero-section" style={{
             padding: '4rem 2rem',
             display: 'flex',
             alignItems: 'center',
@@ -111,8 +111,9 @@ const Hero = () => {
             margin: '0 auto',
             minHeight: '80vh'
         }}>
-            <div style={{ flex: 1, paddingRight: '2rem' }}>
+            <div className="hero-left" style={{ flex: 1, paddingRight: '2rem' }}>
                 <motion.h1
+                    className="hero-h1"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
@@ -204,7 +205,7 @@ const Hero = () => {
                 </motion.div>
             </div>
 
-            <div style={{ flex: 1, display: 'flex', justifyContent: 'center', position: 'relative' }}>
+            <div className="hero-right" style={{ flex: 1, display: 'flex', justifyContent: 'center', position: 'relative' }}>
                 {/* Floating Icons */}
                 <motion.div
                     animate={{ y: [0, -15, 0], rotate: [-10, -5, -10] }}
@@ -248,10 +249,11 @@ const Hero = () => {
 
                 {/* Avatar Container */}
                 <motion.div
+                    className="hero-avatar neo-box bg-blue"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5 }}
-                    className="neo-box bg-blue" style={{
+                    style={{
                         width: '400px',
                         height: '400px',
                         overflow: 'hidden',
@@ -273,6 +275,7 @@ const Hero = () => {
 
                 {/* "Hi!" Speech Bubble */}
                 <motion.div
+                    className="hero-speech-bubble"
                     initial={{ scale: 0, opacity: 0, x: '-50%' }}
                     animate={{
                         scale: 1,
@@ -357,7 +360,7 @@ const Hero = () => {
                         x: isFocused ? -20 : 0
                     }}
                     transition={{ duration: 0.7, delay: 0.6, type: 'spring', stiffness: 100 }}
-                    className="neo-box terminal-container" style={{
+                    className="neo-box terminal-container hero-terminal" style={{
                         position: 'absolute',
                         bottom: '-320px',
                         right: '-100px',

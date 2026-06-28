@@ -325,5 +325,93 @@ main > section::before {
         grid-template-columns: 1fr !important;
         gap: 2rem !important;
     }
+
+    /* Core Layout Scroll-Snap and spacing overrides for mobile */
+    main {
+        scroll-snap-type: none !important;
+        height: auto !important;
+        overflow-y: visible !important;
+    }
+    main > section {
+        scroll-snap-align: none !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 2.5rem 1rem !important;
+    }
+    .connector-line {
+        display: none !important;
+    }
+    main > section::before {
+        display: none !important;
+    }
+
+    /* Header Mobile Adjustments */
+    .header {
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+        padding: 0.75rem 1rem !important;
+    }
+    .header-nav {
+        width: 100% !important;
+        justify-content: center !important;
+        gap: 0.75rem 1rem !important;
+        flex-wrap: wrap !important;
+        font-size: 0.85rem !important;
+    }
+    .header-pill {
+        display: none !important;
+    }
+    .header-contact-btn {
+        padding: 0.4rem 1rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* Hero Section Responsive Layout overrides */
+    .hero-section {
+        flex-direction: column !important;
+        padding: 2rem 1rem !important;
+        min-height: auto !important;
+        gap: 2rem !important;
+    }
+    .hero-left {
+        width: 100% !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding-right: 0 !important;
+    }
+    .hero-h1 {
+        font-size: 2.8rem !important;
+        margin-bottom: 1rem !important;
+        line-height: 1.1 !important;
+    }
+    .hero-right {
+        width: 100% !important;
+        max-width: 400px !important;
+        height: 380px !important;
+        position: relative !important;
+        margin-top: 100px !important;
+        margin-bottom: 220px !important;
+    }
+    .hero-avatar {
+        width: 260px !important;
+        height: 260px !important;
+        margin-top: 0 !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .hero-terminal {
+        width: 320px !important;
+        height: 220px !important;
+        right: 50% !important;
+        transform: translateX(50%) !important;
+        bottom: -200px !important;
+        font-size: 0.82rem !important;
+        padding: 1rem !important;
+    }
+    .hero-speech-bubble {
+        top: -90px !important;
+    }
 }
  
