@@ -35,6 +35,7 @@ const Header = ({ isDark, toggleDark }: HeaderProps) => {
         <a href="#projects" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#projects' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Projects</a>
         <a href="#skills" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#skills' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Skills</a>
         <a href="#certifications" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#certifications' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Certifications</a>
+        <a href="#competitions" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#competitions' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Hackathons</a>
  
         <div className="header-pill neo-box" style={{
           display: 'flex',

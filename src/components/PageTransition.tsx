@@ -26,6 +26,7 @@ export default function PageTransition() {
         '#projects': '#projects-section',
         '#skills': '#skills-section',
         '#certifications': '#certifications-section',
+        '#competitions': '#competitions-section',
         '#contact': '#contact-section'
       };
 

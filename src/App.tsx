@@ -7,6 +7,7 @@ import Skills from './components/Skills';
 import Splash from './components/Splash';
 import Contact from './components/Contact';
 import Certifications from './components/Certifications';
+import Competitions from './components/Competitions';
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import PageTransition from './components/PageTransition';
@@ -155,6 +156,9 @@ function App() {
           </section>
           <section id="certifications-section" className="slide">
             <Certifications />
+          </section>
+          <section id="competitions-section" className="slide">
+            <Competitions />
           </section>
           <section id="contact-section" className="slide">
             <Contact />
