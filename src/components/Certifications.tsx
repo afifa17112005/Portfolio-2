@@ -6,6 +6,13 @@ const Certifications = () => {
 
     const certs = [
         {
+            title: 'SQL (Basic) Certificate',
+            issuer: 'HackerRank',
+            date: 'June 2026',
+            link: 'https://www.hackerrank.com/certificates/f964d3c1368d',
+            image: '/hackerrank_sql_basic.png'
+        },
+        {
             title: 'Junior Cybersecurity Analyst Career Path',
             issuer: 'Cisco Networking Academy',
             date: 'May 2026',

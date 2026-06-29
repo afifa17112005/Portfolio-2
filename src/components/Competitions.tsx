@@ -6,9 +6,7 @@ import {
   ExternalLink, 
   Users, 
   Award, 
-  CheckCircle, 
   ShieldAlert, 
-  QrCode,
   Sparkles,
   Info
 } from 'lucide-react';
@@ -225,12 +223,10 @@ const COMPETITIONS: Competition[] = [
 
 const Competitions = () => {
   const [selectedComp, setSelectedComp] = useState<Competition | null>(null);
-  const [viewMode, setViewMode] = useState<'image' | 'digital'>('digital');
   const [imageError, setImageError] = useState(false);
 
   const openCertificate = (comp: Competition) => {
     setSelectedComp(comp);
-    setViewMode('digital'); // Default to digital copy as fallback & clean high-res view
     setImageError(false);
   };
 
@@ -437,7 +433,7 @@ const Competitions = () => {
         ))}
       </div>
 
-      {/* Lightbox / High-Fidelity Certificate Modal */}
+      {/* Lightbox / Certificate Modal */}
       <AnimatePresence>
         {selectedComp && (
           <div className="cert-modal-overlay" onClick={() => setSelectedComp(null)}>
@@ -450,42 +446,11 @@ const Competitions = () => {
             >
               <div className="neo-box bg-white" style={{ border: '3px solid var(--black)', boxShadow: '8px 8px 0px var(--black)', overflow: 'hidden' }}>
                 
-                {/* Modal Tabs Header */}
+                {/* Modal Header */}
                 <div className="bg-yellow" style={{ padding: '0.75rem 1.25rem', borderBottom: '3px solid var(--black)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <button
-                      onClick={() => setViewMode('digital')}
-                      className="neo-box"
-                      style={{
-                        padding: '0.3rem 0.8rem',
-                        fontSize: '0.78rem',
-                        fontWeight: 'bold',
-                        cursor: 'pointer',
-                        boxShadow: viewMode === 'digital' ? '1px 1px 0px var(--black)' : '3px 3px 0px var(--black)',
-                        transform: viewMode === 'digital' ? 'translate(2px, 2px)' : 'none',
-                        backgroundColor: viewMode === 'digital' ? 'var(--green)' : 'var(--white)',
-                        color: '#000000'
-                      }}
-                    >
-                      Verified Digital Copy
-                    </button>
-                    <button
-                      onClick={() => setViewMode('image')}
-                      className="neo-box"
-                      style={{
-                        padding: '0.3rem 0.8rem',
-                        fontSize: '0.78rem',
-                        fontWeight: 'bold',
-                        cursor: 'pointer',
-                        boxShadow: viewMode === 'image' ? '1px 1px 0px var(--black)' : '3px 3px 0px var(--black)',
-                        transform: viewMode === 'image' ? 'translate(2px, 2px)' : 'none',
-                        backgroundColor: viewMode === 'image' ? 'var(--green)' : 'var(--white)',
-                        color: '#000000'
-                      }}
-                    >
-                      Original Certificate Scan
-                    </button>
-                  </div>
+                  <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: '900', color: 'var(--black)' }}>
+                    {selectedComp.title} - Certificate
+                  </h3>
 
                   <button
                     onClick={() => setSelectedComp(null)}
@@ -504,94 +469,24 @@ const Competitions = () => {
 
                 {/* Modal View Content */}
                 <div style={{ padding: '1.5rem', backgroundColor: '#f1f5f9' }}>
-                  {viewMode === 'image' ? (
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '300px', backgroundColor: '#ffffff', padding: '1rem', border: '3px solid var(--black)' }}>
-                      {!imageError ? (
-                        <img
-                          src={selectedComp.certificateImg}
-                          alt={selectedComp.title}
-                          onError={() => setImageError(true)}
-                          style={{ maxWidth: '100%', maxHeight: '60vh', objectFit: 'contain' }}
-                        />
-                      ) : (
-                        <div style={{ textAlign: 'center', padding: '2rem' }}>
-                          <ShieldAlert size={48} color="red" style={{ marginBottom: '1rem', marginLeft: 'auto', marginRight: 'auto' }} />
-                          <h4 style={{ margin: '0 0 0.5rem 0', fontWeight: '900', color: 'var(--black)' }}>Original certificate scan offline</h4>
-                          <p style={{ margin: '0 0 1.5rem 0', fontSize: '0.88rem', color: '#475569', maxWidth: '380px' }}>
-                            The certificate image file has not been copied to assets yet. Please inspect the verified digital copy!
-                          </p>
-                          <button
-                            onClick={() => setViewMode('digital')}
-                            className="neo-btn bg-blue"
-                            style={{ padding: '0.4rem 1.2rem', fontSize: '0.85rem' }}
-                          >
-                            Show Digital Copy
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    /* High-Fidelity CSS Certificate Template */
-                    <div className="cert-digital-frame">
-                      {/* Gold ribbon header */}
-                      <div className="cert-digital-badge" style={{ backgroundColor: selectedComp.colorClass === 'bg-yellow' ? 'var(--yellow)' : 'var(--blue)' }}>
-                        <Trophy size={30} color="var(--black)" />
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '300px', backgroundColor: '#ffffff', padding: '1rem', border: '3px solid var(--black)' }}>
+                    {!imageError ? (
+                      <img
+                        src={selectedComp.certificateImg}
+                        alt={selectedComp.title}
+                        onError={() => setImageError(true)}
+                        style={{ maxWidth: '100%', maxHeight: '60vh', objectFit: 'contain' }}
+                      />
+                    ) : (
+                      <div style={{ textAlign: 'center', padding: '2rem' }}>
+                        <ShieldAlert size={48} color="red" style={{ marginBottom: '1rem', marginLeft: 'auto', marginRight: 'auto' }} />
+                        <h4 style={{ margin: '0 0 0.5rem 0', fontWeight: '900', color: 'var(--black)' }}>Original certificate scan offline</h4>
+                        <p style={{ margin: '0 0 1.5rem 0', fontSize: '0.88rem', color: '#475569', maxWidth: '380px' }}>
+                          The certificate image file has not been uploaded yet. Please check back later!
+                        </p>
                       </div>
-
-                      <h4 style={{ fontSize: '0.8rem', letterSpacing: '3px', fontWeight: '900', textTransform: 'uppercase', margin: '0 0 0.5rem 0', opacity: 0.8 }}>
-                        IIT & Corporate Verified Credential
-                      </h4>
-                      
-                      <h2 style={{ fontSize: '2rem', fontWeight: 'bold', fontFamily: "'Georgia', serif", borderBottom: '2px solid var(--black)', paddingBottom: '0.5rem', margin: '0 auto 1.5rem auto', maxWidth: '500px', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                        Certificate of {selectedComp.certificateType}
-                      </h2>
-
-                      <span style={{ fontSize: '0.9rem', fontStyle: 'italic', display: 'block', marginBottom: '0.5rem' }}>
-                        This credential confirms that
-                      </span>
-
-                      <h3 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: 'var(--blue)', borderBottom: '1px solid #cbd5e1', paddingBottom: '0.25rem', width: 'fit-content', margin: '0 auto 1.25rem auto', fontFamily: "'Georgia', serif" }}>
-                        AFIFA A
-                      </h3>
-
-                      <p style={{ fontSize: '0.95rem', lineHeight: '1.7', margin: '0 auto 1.5rem auto', maxWidth: '550px', fontStyle: 'italic' }}>
-                        {selectedComp.certificateDetails.wording}
-                      </p>
-
-                      {/* Verified Badge info */}
-                      <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap', marginTop: '2rem', borderTop: '2px dashed var(--black)', paddingTop: '1.5rem' }}>
-                        
-                        {/* QR Code and Authority Signatures */}
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem' }}>
-                          <QrCode size={48} color="var(--black)" />
-                          <span style={{ fontSize: '0.62rem', fontFamily: 'monospace', opacity: 0.6 }}>VERIFY_SECURE_QR</span>
-                        </div>
-
-                        <div style={{ flex: 1, minWidth: '220px', textAlign: 'left' }}>
-                          <span style={{ fontSize: '0.7rem', fontWeight: 'bold', textTransform: 'uppercase', opacity: 0.5, display: 'block', marginBottom: '0.5rem' }}>
-                            ISSUING AUTHORITY SIGNATORIES:
-                          </span>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                            {selectedComp.certificateDetails.authority.map((auth, idx) => (
-                              <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem' }}>
-                                <CheckCircle size={12} color="var(--green)" />
-                                <span>{auth}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                      </div>
-
-                      {/* Cred ID details */}
-                      {selectedComp.certificateDetails.credentialId && (
-                        <div style={{ marginTop: '1.5rem', fontSize: '0.68rem', opacity: 0.5, fontFamily: 'monospace' }}>
-                          CREDENTIAL ID: {selectedComp.certificateDetails.credentialId.toUpperCase()}
-                        </div>
-                      )}
-
-                    </div>
-                  )}
+                    )}
+                  </div>
 
                   {/* Context Info Box */}
                   <div className="neo-box bg-white" style={{
