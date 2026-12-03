@@ -28,7 +28,7 @@ const Header = ({ isDark, toggleDark }: HeaderProps) => {
         AA
       </div>
 
-      <nav className="header-nav" style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontWeight: 'bold' }}>
+      <nav className="header-nav" aria-label="Main navigation" style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontWeight: 'bold' }}>
         {/** Intercept clicks to run page transition before scrolling */}
         <a href="#home" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#home' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Home</a>
         <a href="#journey" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('custom:navigate', { detail: '#journey' })); }} style={{ color: '#000000', textDecoration: 'none' }}>Journey</a>
@@ -52,7 +52,7 @@ const Header = ({ isDark, toggleDark }: HeaderProps) => {
           Get in Touch!
         </a>
 
-        <button onClick={toggleDark} className="neo-box" style={{
+        <button type="button" aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={toggleDark} className="neo-box theme-toggle" style={{
           padding: '0.5rem',
           backgroundColor: 'var(--blue)',
           cursor: 'pointer',

@@ -414,4 +414,261 @@ main > section::before {
         top: -90px !important;
     }
 }
+
+/* Professional layout and responsive refinements */
+.app-shell {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    background-color: var(--white) !important;
+}
+
+.header {
+    background-color: var(--white) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.header-nav a:not(.neo-btn) {
+    color: var(--black) !important;
+    text-decoration: none;
+}
+
+.header-nav > a:not(.neo-btn) {
+    min-height: 44px;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header-nav > a:not(.neo-btn):hover {
+    background-color: var(--blue);
+}
+
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 12px !important;
+    border-width: 1px !important;
+    box-shadow: 0 4px 12px var(--shadow-color) !important;
+}
+
+main {
+    height: auto !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+}
+
+main > section {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 2.5rem) !important;
+    scroll-snap-align: none !important;
+}
+
+.connector-line,
+main > section::before {
+    display: none !important;
+}
+
+.hero-terminal {
+    border: 1px solid #334155 !important;
+    border-radius: 16px !important;
+    background: #111827 !important;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.24) !important;
+    color: #e2e8f0 !important;
+}
+
+.hero-terminal div,
+.hero-terminal span {
+    color: #cbd5e1 !important;
+    text-shadow: none !important;
+}
+
+.hero-terminal input {
+    color: #f8fafc !important;
+    caret-color: #60a5fa !important;
+    text-shadow: none !important;
+}
+
+.hero-terminal div[style*="border-top"] {
+    border-top-color: #334155 !important;
+}
+
+:root.dark .hero-tagline {
+    color: #93c5fd !important;
+}
+
+.certification-card {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px var(--shadow-color) !important;
+}
+
+.contact-input,
+.contact-textarea {
+    border-width: 1px !important;
+    border-color: var(--border-color) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 14px var(--shadow-color) !important;
+    color: var(--black);
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+    background-color: var(--white) !important;
+}
+
+@media (max-width: 992px) {
+    .app-shell {
+        width: 100%;
+        margin: 0 !important;
+        border-radius: 0;
+    }
+
+    .header {
+        align-items: center !important;
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+        padding: 0.75rem 1rem !important;
+    }
+
+    .header-nav {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        flex-wrap: nowrap !important;
+        gap: 0.35rem !important;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding: 0.25rem 0 0.5rem;
+        scrollbar-width: none;
+        font-size: 0.9rem !important;
+    }
+
+    .header-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .header-nav > a:not(.neo-btn) {
+        flex: 0 0 auto;
+    }
+
+    .header-pill {
+        display: none !important;
+    }
+
+    .header-contact-btn {
+        flex: 0 0 auto;
+        padding: 0.65rem 0.85rem !important;
+        font-size: 0.85rem !important;
+        white-space: nowrap;
+    }
+
+    .hero-section {
+        gap: 1.25rem !important;
+        padding: 2.5rem 1rem !important;
+    }
+
+    .hero-h1 {
+        font-size: clamp(2.1rem, 7vw, 3rem) !important;
+        line-height: 1.12 !important;
+    }
+
+    .hero-left p {
+        font-size: 1rem !important;
+        line-height: 1.7 !important;
+    }
+
+    .hero-right {
+        width: 100% !important;
+        max-width: 440px !important;
+        height: auto !important;
+        min-height: 500px;
+        margin: 0 auto !important;
+    }
+
+    .hero-avatar {
+        width: min(72vw, 300px) !important;
+        height: auto !important;
+        aspect-ratio: 1;
+        margin: 0 auto !important;
+    }
+
+    .hero-terminal {
+        bottom: 0 !important;
+        left: 50% !important;
+        right: auto !important;
+        width: min(100%, 400px) !important;
+        height: 220px !important;
+        padding: 1rem !important;
+        transform: translateX(-50%) !important;
+        font-size: 0.85rem !important;
+    }
+
+    .hero-speech-bubble {
+        top: -2.5rem !important;
+    }
+
+    .hero-right > .neo-box.bg-blue:not(.hero-avatar),
+    .hero-right > .neo-box.bg-yellow,
+    .hero-right > .neo-box.bg-green {
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-shell {
+        width: 100%;
+        margin: 0 !important;
+        border-radius: 0;
+    }
+
+    main > section {
+        padding: 2rem 0.85rem !important;
+    }
+
+    .hero-section {
+        padding: 2rem 0.25rem !important;
+    }
+
+    .hero-right {
+        min-height: 450px;
+    }
+
+    .hero-avatar {
+        width: min(68vw, 260px) !important;
+    }
+
+    .hero-terminal {
+        width: min(100%, 360px) !important;
+        height: 210px !important;
+        bottom: 0 !important;
+        font-size: 0.8rem !important;
+    }
+
+    #projects {
+        padding: 2rem 0.1rem !important;
+    }
+
+    #projects > div:last-of-type {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 1.25rem !important;
+    }
+
+    .contact-grid {
+        gap: 1.25rem !important;
+    }
+
+    .contact-social-btn {
+        min-height: 48px;
+        padding: 0.85rem 1rem;
+        overflow-wrap: anywhere;
+    }
+}
  

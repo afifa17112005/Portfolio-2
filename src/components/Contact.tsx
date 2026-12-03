@@ -77,7 +77,7 @@ function Contact() {
                         </motion.a>
 
                         <motion.a 
-                            href="https://drive.google.com/file/d/1BbYzAys2MDaNGG0SstFTKqi3_k32giTW/view?usp=drive_link" 
+                            href="https://drive.google.com/file/d/1GmtBf8W5GQwKPbHyfoArJMgRlRWk1byk/view?usp=sharing"
                             target="_blank" 
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.02, x: -2, y: -2, boxShadow: '8px 8px 0px var(--black)' }}

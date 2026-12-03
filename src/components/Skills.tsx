@@ -44,34 +44,6 @@ const ALL_SKILLS: Skill[] = [
     projects: ['IPL Win Probability Predictor', 'Heart Disease Predictor', 'Smart Parking System', 'NutriCare – AI Nutrition Assistant', 'AI Preventive Health Assistant']
   },
   {
-    name: 'TypeScript',
-    category: 'LANGUAGES',
-    level: 'Advanced',
-    rating: 4,
-    experienceYears: 2,
-    description: 'Bridges the gap between backend type safety and front-end interactivity. Experienced in scaling web applications with strict compilation checks.',
-    bulletPoints: [
-      'Advanced types: Generics, Mapped Types, and complex Utility Types',
-      'Seamless integration with React and Next.js for bug-resistant projects',
-      'Improved code architecture, self-documentation, and developer velocity'
-    ],
-    projects: ['Where Is The Bus']
-  },
-  {
-    name: 'JavaScript',
-    category: 'LANGUAGES',
-    level: 'Expert',
-    rating: 5,
-    experienceYears: 3,
-    description: 'Deep understanding of modern ES6+ features, asynchronous patterns (Promises, async/await), DOM manipulation, and browser performance.',
-    bulletPoints: [
-      'Asynchronous programming, event loop mechanics, and AJAX requests',
-      'Client-side storage, Web APIs, and hardware integration features',
-      'High proficiency in functional concepts, scoping, and closure mechanics'
-    ],
-    projects: ['Where Is The Bus']
-  },
-  {
     name: 'Java',
     category: 'LANGUAGES',
     level: 'Intermediate',
@@ -101,78 +73,7 @@ const ALL_SKILLS: Skill[] = [
   },
 
   // Frontend
-  {
-    name: 'React',
-    category: 'FRONTEND',
-    level: 'Expert',
-    rating: 5,
-    experienceYears: 2,
-    description: 'Core front-end library for building interactive single-page apps. Skilled in custom hooks, state management, and optimized render cycles.',
-    bulletPoints: [
-      'State management (Context API, Redux/Zustand) and custom hooks',
-      'Component lifecycle optimization, code-splitting, and memoization',
-      'Responsive design implementation with clean, modular components'
-    ],
-    projects: ['Where Is The Bus', 'NutriCare – AI Nutrition Assistant']
-  },
-  {
-    name: 'Next.js',
-    category: 'FRONTEND',
-    level: 'Advanced',
-    rating: 4,
-    experienceYears: 1.5,
-    description: 'Production-ready React framework for server-side rendering, static site generation, and server actions.',
-    bulletPoints: [
-      'App Router architecture, Server & Client Components segregation',
-      'SEO optimization, dynamic route handlers, and pre-rendering strategies',
-      'Seamless deployment on Vercel with edge runtime configurations'
-    ],
-    projects: ['NutriCare – AI Nutrition Assistant']
-  },
-  {
-    name: 'Tailwind CSS',
-    category: 'FRONTEND',
-    level: 'Expert',
-    rating: 5,
-    experienceYears: 2.5,
-    description: 'Utility-first styling approach for rapid prototyping and clean, maintainable, and responsive layouts.',
-    bulletPoints: [
-      'Custom theme configuration and extending style parameters',
-      'Mobile-first responsive design implementation',
-      'Writing clean utility classes without bloating stylesheets'
-    ],
-    projects: ['Where Is The Bus']
-  },
-
   // Backend
-  {
-    name: 'Node.js',
-    category: 'BACKEND',
-    level: 'Advanced',
-    rating: 4,
-    experienceYears: 2,
-    description: 'Server-side execution environment for building scalable backend network applications and API gateways.',
-    bulletPoints: [
-      'Asynchronous and event-driven non-blocking I/O operations',
-      'Integration with Express.js for building robust server architectures',
-      'Package management via npm, custom module imports, and system processes'
-    ],
-    projects: ['Where Is The Bus']
-  },
-  {
-    name: 'Express',
-    category: 'BACKEND',
-    level: 'Advanced',
-    rating: 4,
-    experienceYears: 2,
-    description: 'Fast, unopinionated minimalist web framework for Node.js. Used to develop RESTful APIs and middleware pipelines.',
-    bulletPoints: [
-      'Middleware design for routing, authentication, and error handling',
-      'Integration with SQL/NoSQL databases for secure CRUD operations',
-      'JWT-based secure authentication and CORS configuration'
-    ],
-    projects: ['Where Is The Bus']
-  },
   {
     name: 'FastAPI',
     category: 'BACKEND',
@@ -230,20 +131,6 @@ const ALL_SKILLS: Skill[] = [
       'Interactive dashboard creation and visual reporting of metrics'
     ],
     projects: ['IPL Win Probability Predictor', 'Heart Disease Predictor', 'Smart Parking System']
-  },
-  {
-    name: 'Generative AI',
-    category: 'DATA_AI',
-    level: 'Intermediate',
-    rating: 3,
-    experienceYears: 1,
-    description: 'Building workflows around Large Language Models (LLMs), prompt engineering, and context injection.',
-    bulletPoints: [
-      'Integrating OpenAI / Anthropic APIs with front-end React/Next.js apps',
-      'Designing contextual prompts for personalized nutritional/wellness recommendations',
-      'Working with structured model outputs and API responses'
-    ],
-    projects: ['NutriCare – AI Nutrition Assistant', 'AI Preventive Health Assistant']
   },
   {
     name: 'Streamlit',
@@ -330,6 +217,62 @@ const ALL_SKILLS: Skill[] = [
       'Extracting design tokens and CSS attributes for frontend building'
     ],
     projects: []
+  },
+  {
+    name: 'Excel',
+    category: 'TOOLS',
+    level: 'Intermediate',
+    rating: 3,
+    experienceYears: 1,
+    description: 'Using spreadsheets to organize information, work with formulas, and present data clearly.',
+    bulletPoints: [
+      'Organizing and formatting spreadsheet data',
+      'Using formulas and functions for everyday calculations',
+      'Creating clear tables and charts'
+    ],
+    projects: []
+  },
+  {
+    name: 'PowerPoint',
+    category: 'TOOLS',
+    level: 'Intermediate',
+    rating: 3,
+    experienceYears: 1,
+    description: 'Creating clear, well-structured presentations to communicate ideas and project results.',
+    bulletPoints: [
+      'Structuring presentations for a clear narrative',
+      'Formatting slides with consistent layouts and visuals',
+      'Presenting information in a concise, audience-friendly way'
+    ],
+    projects: []
+  },
+  {
+    name: 'Communication',
+    category: 'TOOLS',
+    level: 'Intermediate',
+    rating: 3,
+    experienceYears: 1,
+    description: 'Communicating ideas clearly and collaborating effectively with clients and teams.',
+    bulletPoints: [
+      'Explaining ideas and project updates clearly',
+      'Listening to feedback and adapting work to requirements',
+      'Collaborating toward shared project goals'
+    ],
+    projects: []
+  },
+  {
+    name: 'UX/UI Designs',
+    category: 'TOOLS',
+    level: 'Intermediate',
+    rating: 3,
+    experienceYears: 1,
+    description: 'Designing intuitive, user-focused interfaces with clear visual hierarchy.',
+    bulletPoints: [
+      'Planning clear page layouts and user flows',
+      'Applying visual hierarchy and consistent styling',
+      'Designing user-friendly website experiences'
+    ],
+    projects: ['Freelancer Project - Emara Interiors']
   },
   {
     name: 'IoT Basics',

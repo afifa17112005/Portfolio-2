@@ -74,7 +74,7 @@ const Hero = () => {
             } else if (command === 'resume' || command === 'cv') {
                 setTimeout(() => {
                     setHistory(prev => [...prev, "Opening Afifa's resume in a new tab..."]);
-                    window.open('https://drive.google.com/file/d/1BbYzAys2MDaNGG0SstFTKqi3_k32giTW/view?usp=drive_link', '_blank');
+                    window.open('https://drive.google.com/file/d/1GmtBf8W5GQwKPbHyfoArJMgRlRWk1byk/view?usp=sharing', '_blank');
                 }, 300);
             } else if (commands[command]) {
                 setTimeout(() => {
@@ -130,6 +130,7 @@ const Hero = () => {
                     Building Data-Driven Solutions with AI
                 </motion.h2>
                 <motion.div
+                    className="hero-tagline"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.18 }}
@@ -178,7 +179,7 @@ const Hero = () => {
 
                     <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
                         <motion.a 
-                            href="https://drive.google.com/file/d/1BbYzAys2MDaNGG0SstFTKqi3_k32giTW/view?usp=drive_link" 
+                            href="https://drive.google.com/file/d/1GmtBf8W5GQwKPbHyfoArJMgRlRWk1byk/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             whileHover={{ y: -3 }}
                             style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none', color: 'var(--black)', fontWeight: 'bold' }}

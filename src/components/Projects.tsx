@@ -4,6 +4,13 @@ import { ExternalLink, Github } from 'lucide-react';
 const Projects = () => {
     const projects = [
         {
+            title: 'Freelancer Project - Emara Interiors',
+            description: 'Freelance website project for Emara Interiors, completed and submitted to the client.',
+            tags: ['Freelancer', 'UX/UI Designs', 'Client Project'],
+            github: '',
+            demo: 'https://emarainteriors.vercel.app/'
+        },
+        {
             title: 'Where Is The Bus',
             description: 'A real-time bus tracking web app built to reduce student waiting time at college. Displays live bus locations and estimated arrival times using geolocation and REST APIs.',
             tags: ['React', 'REST APIs', 'Geolocation', 'Node.js'],
