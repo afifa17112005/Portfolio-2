@@ -15,7 +15,7 @@ interface Milestone {
   companyOrInstitution: string;
   majorOrSub?: string;
   dateString: string;
-  location: string;
+  location?: string;
   outcomeBadge: {
     label: string;
     colorClass: string;
@@ -51,7 +51,7 @@ const MILESTONES: Milestone[] = [
     type: 'experience',
     roleOrDegree: 'Digital Marketing Intern',
     companyOrInstitution: 'Myna Seva Foundation (AICTE)',
-    dateString: 'Sept 2025 - Oct 2025',
+    dateString: '2024',
     location: 'Remote Outreach',
     outcomeBadge: {
       label: '45% Engagement Growth',
@@ -90,12 +90,12 @@ const MILESTONES: Milestone[] = [
     id: 'college',
     type: 'education',
     roleOrDegree: 'Bachelor of Engineering (B.E. / B.Tech)',
-    companyOrInstitution: 'Undergraduate College',
+    companyOrInstitution: 'Saveetha Engineering College, Chennai',
     majorOrSub: 'Computer Science & Engineering',
-    dateString: '2023 - Present',
+    dateString: '2023 - 2027',
     location: 'On-Campus Studies',
     outcomeBadge: {
-      label: '3rd Year CSE Undergrad',
+      label: 'Final Year CSE Undergrad',
       colorClass: 'bg-yellow',
       icon: '🎓'
     },
@@ -110,10 +110,9 @@ const MILESTONES: Milestone[] = [
     id: 'school',
     type: 'education',
     roleOrDegree: 'Senior Secondary Education (Class XII)',
-    companyOrInstitution: 'High School',
+    companyOrInstitution: 'Bharathidhasanar Matric Hr. Sec. School',
     majorOrSub: 'Science Stream (Physics, Chemistry & Math)',
     dateString: '2021 - 2023',
-    location: 'High School Board',
     outcomeBadge: {
       label: 'Science Stream (PCM)',
       colorClass: 'bg-purple',
@@ -353,10 +352,14 @@ const Journey = () => {
                             <span style={{ color: '#0f172a' }}>{milestone.majorOrSub}</span>
                           </>
                         )}
-                        <span style={{ opacity: 0.5 }}>•</span>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', color: '#64748b' }}>
-                          <MapPin size={13} /> {milestone.location}
-                        </span>
+                        {milestone.location && (
+                          <>
+                            <span style={{ opacity: 0.5 }}>•</span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', color: '#64748b' }}>
+                              <MapPin size={13} /> {milestone.location}
+                            </span>
+                          </>
+                        )}
                       </div>
                     </div>
 

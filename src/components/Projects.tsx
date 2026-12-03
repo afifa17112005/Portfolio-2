@@ -155,14 +155,10 @@ const Projects = () => {
                                         </div>
                                     ) : (
                                         <>
-                                            {project.demo ? (
+                                            {project.demo && (
                                                 <a href={project.demo} target="_blank" rel="noopener noreferrer" className="neo-btn bg-blue" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', textDecoration: 'none' }}>
                                                     <ExternalLink size={16} /> Live Demo
                                                 </a>
-                                            ) : (
-                                                <button className="neo-btn bg-blue" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', opacity: 0.5, cursor: 'not-allowed' }} disabled>
-                                                    <ExternalLink size={16} /> Live Demo
-                                                </button>
                                             )}
                                             {(project as any).githubFrontend ? (
                                                 <a href={(project as any).githubFrontend} target="_blank" rel="noopener noreferrer" className="neo-box bg-white" style={{ padding: '0.4rem 0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem', border: 'var(--border-width) solid var(--black)', textDecoration: 'none', color: 'var(--black)', fontSize: '0.85rem', fontWeight: 'bold' }}>
